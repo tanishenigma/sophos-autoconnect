@@ -22,6 +22,10 @@ if [[ "$(uname -s)" == "Darwin" ]]; then
         restart)    brew services restart sophos ;;
         status)
             brew services info sophos
+            [[ -f "$HOME/.config/sophos/state" ]] && \
+                printf 'Active account: %s (since %s)\n' \
+                    "$(cut -f1 "$HOME/.config/sophos/state")" \
+                    "$(cut -f2 "$HOME/.config/sophos/state")"
             ;;
         logs)       tail -n 50 -f "$LOG" ;;
         retry|force)
@@ -63,6 +67,10 @@ case "$1" in
 
     status)
         systemctl --user status "$SERVICE"
+        [[ -f "$HOME/.config/sophos/state" ]] && \
+            printf 'Active account: %s (since %s)\n' \
+                "$(cut -f1 "$HOME/.config/sophos/state")" \
+                "$(cut -f2 "$HOME/.config/sophos/state")"
         ;;
 
     logs)
